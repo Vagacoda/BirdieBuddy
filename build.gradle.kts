@@ -41,6 +41,15 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // AWS SDK 모듈들의 버전을 통일
+    implementation(platform("software.amazon.awssdk:bom:2.48.0"))
+
+// 모니터링 지표와 EC2 상태 조회
+    implementation("software.amazon.awssdk:cloudwatch")
+    implementation("software.amazon.awssdk:ec2")
+
+// AWS 요청에 사용할 HTTP 클라이언트
+    implementation("software.amazon.awssdk:url-connection-client")
 }
 
 kotlin {
