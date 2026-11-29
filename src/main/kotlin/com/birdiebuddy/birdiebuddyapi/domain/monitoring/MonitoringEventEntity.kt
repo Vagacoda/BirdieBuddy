@@ -9,6 +9,7 @@ import jakarta.persistence.Index
 import jakarta.persistence.Table
 import org.springframework.data.jpa.repository.JpaRepository
 import java.time.Instant
+import org.springframework.data.domain.Pageable
 
 @Entity
 @Table(
@@ -46,4 +47,14 @@ class MonitoringEventEntity(
 )
 
 interface MonitoringEventRepository :
-    JpaRepository<MonitoringEventEntity, Long>
+    JpaRepository<MonitoringEventEntity, Long> {
+
+    fun findByOccurredAtGreaterThanEqualOrderByOccurredAtDescIdDesc(
+        since: Instant,
+        pageable: Pageable
+    ): List<MonitoringEventEntity>
+
+    fun deleteByOccurredAtBefore(
+        before: Instant
+    ): Long
+}
