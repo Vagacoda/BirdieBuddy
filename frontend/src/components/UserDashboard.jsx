@@ -163,6 +163,15 @@ function UserDashboard() {
                         내 프로필
                     </Link>
 
+                    {user.role === 'ADMIN' && (
+                        <Link
+                            className="dashboard-profile-link"
+                            to="/admin/monitoring"
+                        >
+                            서버 모니터링
+                        </Link>
+                    )}
+
                     <button type="button" onClick={handleLogout}>
                         로그아웃
                     </button>
