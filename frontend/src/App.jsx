@@ -9,6 +9,7 @@ import AccountEditPage from './pages/AccountEditPage.jsx'
 import NewsPage from './pages/NewsPage.jsx'
 import YoutubePage from './pages/YoutubePage.jsx'
 import YoutubeCreatePage from './pages/YoutubeCreatePage.jsx'
+import MonitoringPage from './pages/MonitoringPage.jsx'
 
 function App() {
     return (
@@ -50,6 +51,8 @@ function App() {
                 <Route path="/youtube" element={<YoutubePage />} />
 
                 <Route path="/youtube/new" element={<YoutubeCreatePage />} />
+
+                <Route path="/admin/monitoring" element={<MonitoringPage />} />
 
             </Routes>
         </BrowserRouter>
